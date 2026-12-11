@@ -14,9 +14,7 @@ def get_utc_now():
     return datetime.now(timezone.utc)
 
 
-# ========================
 # SKILLS TABLE
-# ========================
 class Skill(Base):
     __tablename__ = "skills"
 
@@ -58,9 +56,7 @@ class Skill(Base):
         return f"<Skill(id={self.id}, name='{self.name}')>"
 
 
-# ========================
 # PROJECTS TABLE
-# ========================
 class Project(Base):
     __tablename__ = "projects"
 
@@ -127,9 +123,7 @@ class Project(Base):
         return f"<Project(id={self.id}, title='{self.title}')>"
 
 
-# ========================
 # ADMIN USERS TABLE
-# ========================
 class AdminUser(Base):
     __tablename__ = "admin_users"
 

@@ -2,9 +2,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy import select, func
 from app import models, schemas
 
-# ========================
+
 # SKILLS CRUD OPERATIONS
-# ========================
 def create_skill(db: Session, skill: schemas.SkillCreate):
     db_skill = models.Skill(
         **skill.model_dump()
@@ -116,9 +115,7 @@ def reorder_skills(
         raise
 
 
-# ========================
 # PROJECT CRUD OPERATIONS
-# ========================
 def create_project(
         db: Session,
         project: schemas.ProjectCreate
@@ -234,9 +231,7 @@ def reorder_projects(
         raise
 
 
-# ==============================
 # ADMIN DATABASE OPERATIONS
-# ==============================
 def get_admin_by_username(
         db: Session,
         username: str

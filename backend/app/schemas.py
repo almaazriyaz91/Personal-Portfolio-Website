@@ -1,9 +1,8 @@
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Optional
 
-# ========================
+
 # SKILL SCHEMAS
-# ========================
 class SkillBase(BaseModel):
 
     name: str = Field(
@@ -70,9 +69,7 @@ class SkillResponse(SkillBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-# ========================
 # PROJECT SCHEMAS
-# ========================
 class ProjectBase(BaseModel):
 
     title: str = Field(
@@ -167,9 +164,7 @@ class ProjectResponse(ProjectBase):
     model_config = ConfigDict(from_attributes=True)
 
 
-# ========================
 # Reorder Schemas
-# ========================
 class SkillReorder(BaseModel):
     skill_ids: list[int] = Field(
         min_length=1
@@ -182,9 +177,7 @@ class ProjectReorder(BaseModel):
     )
 
 
-# ===============================
 # Portfolio Responce Schemas
-# ===============================
 class PortfolioResponse(BaseModel):
     skills: list[SkillResponse]
     projects: list[ProjectResponse]
