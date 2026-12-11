@@ -134,7 +134,7 @@ def test_crud():
         assert updated_project.title == "Updated Portfolio"
         print("Update Project: PASSED")
 
-        assert crud.reorder_project(
+        assert crud.reorder_projects(
             db,
             [project2.id, project1.id]
         )
@@ -144,7 +144,7 @@ def test_crud():
         assert reordered_projects[0].id == project2.id
         print("Reorder Project: PASSED")
 
-        assert not crud.reorder_project(
+        assert not crud.reorder_projects(
             db,
             [project1.id, project1.id]
         )

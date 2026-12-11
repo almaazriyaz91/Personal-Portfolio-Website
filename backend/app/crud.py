@@ -202,7 +202,7 @@ def delete_project(db: Session, project_id: int):
         db.rollback()
         raise
 
-def reorder_project(
+def reorder_projects(
         db: Session,
         project_ids: list[int]
 ):
