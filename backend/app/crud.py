@@ -5,16 +5,31 @@ from app import models, schemas
 
 # SKILLS CRUD OPERATIONS
 def create_skill(db: Session, skill: schemas.SkillCreate):
-    db_skill = models.Skill(
-        **skill.model_dump()
-    )
-
     try:
+        next_position = (
+            db.query(
+                func.coalesce(
+                    func.max(models.Skill.position),
+                    -1
+                )
+            ).scalar() + 1
+        )
+
+        skill_data = skill.model_dump(
+            exclude={"position"}
+        )
+
+        db_skill = models.Skill(
+            **skill_data,
+            position=next_position
+        )
+
         db.add(db_skill)
         db.commit()
         db.refresh(db_skill)
 
         return db_skill
+
     except Exception:
         db.rollback()
         raise
@@ -120,11 +135,25 @@ def create_project(
         db: Session,
         project: schemas.ProjectCreate
 ):
-    db_project = models.Project(
-        **project.model_dump()
-    )
-
     try:
+        next_position = (
+            db.query(
+                func.coalesce(
+                    func.max(models.Project.position),
+                    -1
+                )
+            ).scalar() + 1
+        )
+
+        project_data = project.model_dump(
+            exclude={"position"}
+        )
+
+        db_project = models.Project(
+            **project_data,
+            position=next_position
+        )
+
         db.add(db_project)
         db.commit()
         db.refresh(db_project)
