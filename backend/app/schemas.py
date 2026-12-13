@@ -181,3 +181,18 @@ class ProjectReorder(BaseModel):
 class PortfolioResponse(BaseModel):
     skills: list[SkillResponse]
     projects: list[ProjectResponse]
+
+
+# ADMIN AUTHENTICATION SCHEMAS
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
+class AdminResponse(BaseModel):
+    id: int
+    username: str
+    is_active: bool
+    model_config = ConfigDict(
+        from_attributes=True
+    )
