@@ -33,7 +33,9 @@ app.add_middleware(
 
     allow_origins=[
         "http://localhost:5500",
-        "http://127.0.0.1.5500",
+        "http://127.0.0.1:5500",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
         "https://almaaz-portfolio.netlify.app"
     ],
 
@@ -52,7 +54,7 @@ app.include_router(portfolio.router)
 @app.get("/")
 def root():
     return {
-        "meesage" : "Almaaz Portfolio API is running!",
+        "message" : "Almaaz Portfolio API is running!",
         "status" : "online"
     }
 

@@ -19,9 +19,9 @@ PROFILE_DATA = {
 
     "hero_line_1" : "Building Intelligent",
     "hero_line_2" : "Data-Driven",
-    "hero-accent" : "Solutions.",
+    "hero_accent" : "Solutions.",
 
-    "hero_subtile" : "I'm Almaaz Riyaz - A Python and SQL Developer passionate about building intelligent applications, working with databases, exploring AI/ML technologies, and developing modern web solutions.",
+    "hero_subtitle" : "I'm Almaaz Riyaz - A Python and SQL Developer passionate about building intelligent applications, working with databases, exploring AI/ML technologies, and developing modern web solutions.",
 
     "hero_tags" : [
         "Python Developer",
@@ -52,7 +52,7 @@ PROFILE_DATA = {
         }
     ],
 
-    "about_parahraphs" : [
+    "about_paragraphs" : [
         "Hi, I'm Almaaz Riyaz, a Python Developer and BCA student passionate about builing intelligent application, developing efficient software solution, and working with data.",
         "My primary technical interests include Python programming, SQL, database management, and Artificial Intelligence & Machine Learning.",
         "I also explore frontend and backend development to build functional and user-friendly applications.",
@@ -67,9 +67,9 @@ PROFILE_DATA = {
     "skills_title" : "My",
     "skills_title_accent" : "skills",
 
-    "project_eyebrow" : "Selected Work",
-    "prject_title" : "Featured",
-    "project_title_accent" : "Projects",
+    "projects_eyebrow" : "Selected Work",
+    "projects_title" : "Featured",
+    "projects_title_accent" : "Projects",
     "project_more_text" : "More projects landing soon",
     "footer_note" : "Designed and developed by Almaaz Riyaz."
 }

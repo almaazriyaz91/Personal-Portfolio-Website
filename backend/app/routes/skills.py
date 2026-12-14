@@ -43,7 +43,7 @@ def create_skill(
 # REORDER SKILLS
 @router.patch("/reorder")
 def reorder_skills(
-    reorder_data = schemas.SkillReorder,
+    reorder_data: schemas.SkillReorder,
     db: Session = Depends(get_db),
     current_admin = Depends(get_current_admin)
 ):
