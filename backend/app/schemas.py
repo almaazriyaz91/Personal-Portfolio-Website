@@ -1,5 +1,5 @@
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from typing import Optional
+from typing import Optional, Any
 
 
 # SKILL SCHEMAS
@@ -179,6 +179,7 @@ class ProjectReorder(BaseModel):
 
 # Portfolio Responce Schemas
 class PortfolioResponse(BaseModel):
+    profile: dict[str, Any]
     skills: list[SkillResponse]
     projects: list[ProjectResponse]
 
