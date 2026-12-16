@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Admin Dashboard | Almaaz Riyaz</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="./admin.css">
+    </head>
+
+    <body class="dashboard-body">
+        <div class="dashboard-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-brand">
+                    <span>A</span>R<span class="red-dot">.</span>
+                    <small>ADMIN PANEL</small>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <p class="sidebar-label">MAIN MENU</p>
+                    <button class="nav-item active" data-section="overview">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        Overview
+                    </button>
+
+                    <button class="nav-item"data-section="skills">
+                        <i class="fa-solid fa-code"></i>
+                        Skills
+                    </button>
+
+                    <button class="nav-item" data-section="projects">
+                        <i class="fa-solid fa-folder-open"></i>
+                        Projects
+                    </button>
+                </nav>
+
+
+                <div class="sidebar-bottom">
+                    <a href="../index.html" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        View Portfolio
+                    </a>
+
+                    <button id="logoutButton" class="logout-button">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+
+                <!-- TOPBAR -->
+                <header class="topbar">
+                    <div>
+                        <p class="topbar-label">ALMAAZ RIYAZ / ADMIN</p>
+                        <h2 id="pageTitle">Dashboard Overview</h2>
+                    </div>
+
+                    <div class="admin-profile">
+                        <div class="admin-avatar">
+                            AR
+                        </div>
+
+                        <div>
+                            <strong id="adminUsername">Admin</strong>
+                            <span>Administrator</span>
+                        </div>
+                    </div>
+                </header>
+
+
+                <!-- NOTIFICATION -->
+                <div id="notification"
+                    class="notification"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+                </div>
+
+                <!-- OVERVIEW SECTION -->
+                <section id="overviewSection" class="dashboard-section active">
+                    <div class="welcome-heading">
+                        <div>
+                            <p class="section-eyebrow">CONTROL CENTER</p>
+                            <h1>
+                                Welcome back,
+                                <span id="welcomeUsername">Admin</span>.
+                            </h1>
+                            <p>Manage your portfolio content from one place.</p>
+                        </div>
+                    </div>
+
+                    <!-- STATISTICS -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon red">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Skills</p>
+                                <h2 id="totalSkills">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </div>
+
+                            <div>
+                                <p>Total Projects</p>
+                                <h2 id="totalProjects">0</h2>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+
+                            <div>
+                                <p>Account Status</p>
+                                <h2 class="status-online">Active
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QUICK ACTIONS -->
+                    <div class="content-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Manage your portfolio content.</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <button class="quick-action" data-section="skills">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Manage Skills</span>
+                            </button>
+
+                            <button class="quick-action" data-section="projects">
+                                <i class="fa-solid fa-folder-plus"></i>
+                                <span>Manage Projects</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SKILLS SECTION -->
+                <section id="skillsSection" class="dashboard-section">
+                    <div class="section-header">
+                        <div>
+                            <p class="section-eyebrow">TECHNICAL EXPERTISE</p>
+                            <h1>Skills Management</h1>
+                            <p>Add, edit, delete and reorder your skills.</p>
+                        </div>
+
+                        <button id="addSkillButton" class="primary-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Skill
+                        </button>
+                    </div>
+
+                    <!-- SKILL FORM -->
+                    <div id="skillFormPanel" class="content-panel form-panel" hidden>
+                        <div class="panel-heading">
+                            <div>
+                                <h3 id="skillFormTitle">Add New Skill</h3>
+                                <p>Enter your skill details below.</p>
+                            </div>
+                        </div>
+
+                        <form id="skillForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="skillName">
+                                        Skill Name *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="skillName"
+                                        maxlength="100"
+                                        placeholder="Example: Python"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="skillIcon">
+                                        Icon Class *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="skillIcon"
+                                        maxlength="150"
+                                        placeholder="fa-brands fa-python"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="skillColor">
+                                        Icon Color
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="skillColor"
+                                        maxlength="30"
+                                        placeholder="#3776AB"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" id="saveSkillButton" class="primary-button">
+                                    Save Skill
+                                </button>
+
+                                <button type="button" id="cancelSkillButton" class="secondary-button">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- SKILLS LIST -->
+                    <div class="content-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Your Skills</h3>
+                                <p>Use arrow buttons to change the order.</p>
+                            </div>
+
+                            <span class="item-count"
+                                id="skillCount">
+                                0 Skills
+                            </span>
+                        </div>
+
+                        <div id="skillsList" class="management-list">
+                            <p class="empty-message">Loading skills...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PROJECTS SECTION -->
+                <section id="projectsSection" class="dashboard-section">
+                    <div class="section-header">
+                        <div>
+                            <p class="section-eyebrow">PORTFOLIO SHOWCASE</p>
+                            <h1>Projects Management</h1>
+                            <p>Manage your portfolio projects.</p>
+                        </div>
+
+                        <button id="addProjectButton" class="primary-button">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Project
+                        </button>
+                    </div>
+
+                    <!-- PROJECT FORM -->
+                    <div id="projectFormPanel" class="content-panel form-panel" hidden>
+                        <div class="panel-heading">
+                            <div>
+                                <h3 id="projectFormTitle">Add New Project</h3>
+                                <p>Enter your project information.</p>
+                            </div>
+                        </div>
+
+                        <form id="projectForm">
+                            <div class="form-grid">
+                                <div class="form-group full-width">
+                                    <label for="projectTitle">
+                                        Project Name *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="projectTitle"
+                                        maxlength="150"
+                                        placeholder="Example: Personal Portfolio Website"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="projectDescription">
+                                        Description *
+                                    </label>
+
+                                    <textarea
+                                        id="projectDescription"
+                                        rows="4"
+                                        placeholder="Describe your project..."
+                                        required
+                                    ></textarea>
+                                </div>
+
+                                <div class="form-group full-width">
+                                    <label for="projectUrl">
+                                        Live Website URL
+                                    </label>
+
+                                    <input
+                                        type="url"
+                                        id="projectUrl"
+                                        maxlength="500"
+                                        placeholder="https://example.com"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="projectBadge">
+                                        Project Badge
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="projectBadge"
+                                        maxlength="100"
+                                        placeholder="Python / Web Development"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="projectGlyph">
+                                        Project Glyph
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="projectGlyph"
+                                        maxlength="20"
+                                        placeholder="01"
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="projectDots">
+                                        Active Dots (0-3)
+                                    </label>
+
+                                    <input
+                                        type="number"
+                                        id="projectDots"
+                                        min="0"
+                                        max="3"
+                                        value="1"
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" id="saveProjectButton" class="primary-button">Save Project</button>
+                                <button type="button" id="cancelProjectButton" class="secondary-button">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- PROJECT LIST -->
+                    <div class="content-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Your Projects</h3>
+                                <p>Manage your displayed projects.</p>
+                            </div>
+
+                            <span class="item-count" id="projectCount">0 Projects</span>
+                        </div>
+
+                        <div id="projectsList" class="management-list">
+                            <p class="empty-message">Loading projects...</p>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- FOOTER -->
+                <footer class="dashboard-footer">
+                    <p>Designed and developed by Almaaz Riyaz.</p>
+                </footer>
+
+            </main>
+        </div>
+
+        <script src="./admin.js"></script>
+    </body>
+</html>
