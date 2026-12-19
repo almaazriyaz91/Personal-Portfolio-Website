@@ -1,3 +1,8 @@
+// BACKEND API CONFIGURATION CHECK
+if (!window.API_BASE_URL) {
+    console.error("Backend API URL is not configured.");
+}
+
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ---- Loader ---- */
@@ -342,7 +347,7 @@ applyStagger();
       var moreIcon = document.createElement('i');
       moreIcon.className = 'fa-solid fa-layer-group';
       var moreSpan = document.createElement('span');
-      moreSpan.textContent = p.projects_more_text || 'More projects landing soon';
+      moreSpan.textContent = p.project_more_text || 'More projects landing soon';
       moreDiv.appendChild(moreIcon);
       moreDiv.appendChild(moreSpan);
       projectsGrid.appendChild(moreDiv);
@@ -356,13 +361,20 @@ applyStagger();
     observeReveals();
   }
 
-  fetch('/api/portfolio')
-    .then(function(res){
-      if (!res.ok) throw new Error('API unavailable');
+  // FETCH PORTFOLIO DATA FROM BACKEND
+  fetch(`${window.API_BASE_URL}/api/portfolio/`)
+    .then(function(res) {
+      if (!res.ok) {
+        throw new Error('Portfolio API unavailable: ' + res.status);
+      }
       return res.json();
     })
-    .then(renderPortfolio)
-    .catch(function(){
-      // Graceful fallback: keep static HTML content if backend is not reachable
+    .then(function(data) {
+      console.log('Portfolio API Data:', data);
+      renderPortfolio(data);
+    })
+    .catch(function(error) {
+      console.error('Portfolio API Error:', error);
+      // Existing static HTML remains as fallback
     });
 })();
