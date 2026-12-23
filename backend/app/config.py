@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     )
 
     # PRODUCTION VALIDATION
-    @model_validator(model="after")
+    @model_validator(mode="after")
     def validate_production_settings(self):
         # VALID ENVIRONMENTS
         if self.APP_ENV not in ["development", "production"]:
