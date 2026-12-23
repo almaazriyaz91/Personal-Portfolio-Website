@@ -51,6 +51,13 @@ def admin_login(
             }
         )
 
+    # CHECK ADMIN ACCOUNT STATUS
+    if not admin.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin account is inactive."
+        )
+
     # Generate JWT
     access_token = create_access_token(
         data={
