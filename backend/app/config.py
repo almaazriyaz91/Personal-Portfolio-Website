@@ -46,17 +46,20 @@ class Settings(BaseSettings):
             self.DEBUG = False
 
             # VALIDATE SECRET KEY
+            weak_secret_values = {
+                "your-secret-key-here",
+                "secret",
+                "changeme",
+                "replace-with-a-secure-random-secret-key"
+            }
+
             if len(self.SECRET_KEY) < 32:
                 raise ValueError(
                     "Production SECRET_KEY must contain "
                     "at least 32 characters."
                 )
 
-            if self.SECRET_KEY.lower() in [
-                "Xms68ejs1Q7RDu5PdtAxZbG5EqCGBr9eSDi1_cNSZYAuNP7_ndnFYPCbBH2MGiEs",
-                "secret",
-                "changeme"
-            ]:
+            if self.SECRET_KEY.lower() in weak_secret_values:
                 raise ValueError(
                     "Default SECRET_KEY is not allowed "
                     "in production."
