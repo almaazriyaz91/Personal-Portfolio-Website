@@ -52,12 +52,12 @@ PROFILE_DATA = {
         }
     ],
 
-    "about_paragraphs" : [
-        "Hi, I'm Almaaz Riyaz, a Python Developer and BCA student passionate about builing intelligent application, developing efficient software solution, and working with data.",
-        "My primary technical interests include Python programming, SQL, database management, and Artificial Intelligence & Machine Learning.",
-        "I also explore frontend and backend development to build functional and user-friendly applications.",
-        "I believe in continuous learning, writing clean and maintainable code, and improving my problem-solving abilities.",
-        "I'm open to interships, technical collaborations, and opportunities to work on innovative projects."
+    "about_paragraphs": [
+    "Hi, I'm Almaaz Riyaz, a Python Developer and BCA student passionate about building intelligent applications, developing efficient software solutions, and working with data.",
+    "My primary technical interests include Python programming, SQL, database management, and Artificial Intelligence & Machine Learning.",
+    "I also explore frontend and backend development to build functional, efficient, and user-friendly applications.",
+    "I believe in continuous learning, writing clean and maintainable code, and continuously improving my problem-solving abilities.",
+    "I'm open to internships, technical collaborations, and opportunities to work on innovative projects."
     ],
 
     "linkedin_url" : "https://www.linkedin.com/in/almaaz-riyaz-z91",
