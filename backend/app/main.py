@@ -1,59 +1,31 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware 
+from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings
-from app.database import init_db
-from app.routes import (
-    admin,
-    skills,
-    projects,
-    portfolio
-)
+from app.routes import admin, skills, projects, portfolio
 
-# APPLICATION LIFESPAN
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initialize Database
-    init_db()
-
+    # Run `alembic upgrade head` before starting the application.
     yield
-    # Application Shutdown
 
-# FASTAPI APPLICATION
-app = FastAPI(
-    title=settings.APP_NAME,
-    description="Almaaz Personal Portfolio Backend API",
-    version="1.0.0",
-    lifespan=lifespan
-)
-
-# CORS CONFIGURATION
+app = FastAPI(title=settings.APP_NAME, description="Almaaz Personal Portfolio Backend API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-
     allow_origins=settings.allowed_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
-
-# REGISTER ROUTERS
 app.include_router(admin.router)
 app.include_router(skills.router)
 app.include_router(projects.router)
 app.include_router(portfolio.router)
 
-# ROOT ENDPOINT
 @app.get("/")
 def root():
-    return {
-        "message" : "Almaaz Portfolio API is running!",
-        "status" : "online"
-    }
+    return {"message": "Almaaz Portfolio API is running!", "status": "online"}
 
-# HEALTH CHECK
 @app.get("/health")
 def health_check():
-    return {
-        "status" : "healthy"
-    }
+    return {"status": "healthy"}
