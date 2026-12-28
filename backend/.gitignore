@@ -9,6 +9,7 @@ env/
 
 # Environment Variables
 .env
+env.py
 
 # Database
 *.db
@@ -31,3 +32,8 @@ htmlcov/
 # OS Files
 .DS_Store
 Thumbs.db
+
+# Alembic Files
+alembic.ini
+
+script.py.mako
