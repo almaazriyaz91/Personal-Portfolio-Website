@@ -5,17 +5,22 @@ __pycache__/
 # Virtual Environment
 .venv/
 venv/
-env/
 
 # Environment Variables
 .env
-env.py
+.env.*
 
-# Database
+# Allow example environment file
+!.env.example
+
+# Database Files
 *.db
 *.sqlite
 *.sqlite3
 *.dump
+
+# Database Backups
+backups/
 
 # Testing
 .pytest_cache/
@@ -32,8 +37,3 @@ htmlcov/
 # OS Files
 .DS_Store
 Thumbs.db
-
-# Alembic Files
-alembic.ini
-
-script.py.mako
