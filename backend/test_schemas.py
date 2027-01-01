@@ -17,7 +17,7 @@ def test_schemas():
     # ========================
     skill = SkillCreate(
         name="Python",
-        icon_class="fah fa-python",
+        icon_class="fa-brands fa-python",
         icon_color="#3776AB",
         position=0
     )
@@ -36,18 +36,18 @@ def test_schemas():
     print("SkillUpdate: PASSED")
 
     # ========================
-    # SKILL RESPONCE TEST
+    # SKILL RESPONSE TEST
     # ========================
-    skill_responce = SkillResponse(
+    skill_response = SkillResponse(
         id=1,
         name="Python",
-        icon_class="fah fa-python",
+        icon_class="fa-brands fa-python",
         icon_color="#3776AB",
         position=0
     )
 
-    assert skill_responce.id == 1
-    print("SkillResponce: PASSED")
+    assert skill_response.id == 1
+    print("SkillResponse: PASSED")
 
     # ========================
     # PROJECT CREATE TEST
@@ -76,9 +76,9 @@ def test_schemas():
     print("ProjectUpdate: PASSED")
 
     # ========================
-    # PROJECT RESPONCE TEST 
+    # PROJECT RESPONSE TEST 
     # ========================
-    project_responce = ProjectResponse(
+    project_response = ProjectResponse(
         id=1,
         title="My Portfolio",
         description="Personal Portfolio Website.",
@@ -89,8 +89,8 @@ def test_schemas():
         position=0
     )
 
-    assert project_responce.id == 1
-    print("ProjectResponce: PASSED")
+    assert project_response.id == 1
+    print("ProjectResponse: PASSED")
 
     # ========================
     # REORDER TEST 
@@ -110,7 +110,7 @@ def test_schemas():
     print("ProjectReorder: PASSED")
 
 
-    print("\nALL SCHEMA TEST PASSED!")
+    print("\nALL SCHEMA TESTS PASSED!")
 
 if __name__ == "__main__":
     test_schemas()
