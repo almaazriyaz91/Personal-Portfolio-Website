@@ -177,7 +177,7 @@ class ProjectReorder(BaseModel):
     )
 
 
-# Portfolio Responce Schemas
+# Portfolio Response Schemas
 class PortfolioResponse(BaseModel):
     profile: dict[str, Any]
     skills: list[SkillResponse]
