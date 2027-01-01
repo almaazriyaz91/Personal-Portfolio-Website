@@ -31,7 +31,7 @@ def test_crud():
             db,
             schemas.SkillCreate(
                 name="Python",
-                icon_class="fah fa-python",
+                icon_class="fa-brands fa-python",
                 icon_color="#3776AB",
             )
         )
@@ -87,7 +87,7 @@ def test_crud():
         print("Delete Skill: PASSED")
 
         assert crud.get_skill_by_id(db, skill1.id) is None
-        print("Varify Skill Deletion: PASSED")
+        print("Verify Skill Deletion: PASSED")
 
         # PROJECTS TESTS
         project1 = crud.create_project(
@@ -154,7 +154,7 @@ def test_crud():
         print("Delete Project: PASSED")
 
         assert crud.get_project_by_id(db, project1.id) is None
-        print("Varify Project Deletion: PASSED")
+        print("Verify Project Deletion: PASSED")
 
         # INVALID ID TESTS 
         assert crud.update_skill(
