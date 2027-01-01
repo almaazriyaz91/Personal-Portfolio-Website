@@ -97,7 +97,7 @@ def update_skill(
 def delete_skill(
     skill_id: int,
     db: Session = Depends(get_db),
-    currrent_admin = Depends(get_current_admin)
+    current_admin = Depends(get_current_admin)
 ):
     success = crud.delete_skill(
         db,
