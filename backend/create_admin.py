@@ -32,7 +32,7 @@ def create_admin():
             return
 
         if password != confirm_password:
-            print("Password do not match!")
+            print("Passwords do not match!")
             return
 
         admin = models.AdminUser(
