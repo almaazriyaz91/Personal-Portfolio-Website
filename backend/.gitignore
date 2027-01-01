@@ -37,3 +37,6 @@ htmlcov/
 # OS Files
 .DS_Store
 Thumbs.db
+
+# Local API response files
+portfolio_api_response.json
